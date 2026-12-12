@@ -13,7 +13,11 @@ function useCopied(): [boolean, (text: string) => Promise<void>] {
   return [
     copied,
     async (text) => {
-      await navigator.clipboard.writeText(text)
+      try {
+        await navigator.clipboard.writeText(text)
+      } catch {
+        return // Clipboard refused; the text stays on screen to select by hand.
+      }
       setCopied(true)
       clearTimeout(timer.current)
       timer.current = window.setTimeout(() => setCopied(false), 1600)

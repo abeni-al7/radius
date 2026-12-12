@@ -17,9 +17,13 @@ export function Tag({ finding: f, number, onResource }: Props) {
   const rest = f.title.startsWith(f.address) ? f.title.slice(f.address.length).replace(/^:\s*/, ': ') : null
 
   const copy = async () => {
-    await navigator.clipboard.writeText(block)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1600)
+    try {
+      await navigator.clipboard.writeText(block)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1600)
+    } catch {
+      // Clipboard refused (permissions or an insecure context): the block stays selectable.
+    }
   }
 
   return (

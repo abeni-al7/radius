@@ -2,7 +2,7 @@
 
 ## Database (Neon)
 
-1. Create a project (Radius uses `radius`, aws-eu-central-1).
+1. Create a project (Radius uses `radius`, aws-eu-central-1, project `cold-glade-00181699`).
 2. As the owner, run `docs/schema.sql`.
 3. Create a role `radius_api` with read_write access to `public` on `neondb`.
 4. Use the pooled connection string for that role as `DATABASE_URL`.
@@ -29,7 +29,7 @@ The web package imports the core from the workspace, so build locally and deploy
 
 ```sh
 cd projects/radius/web
-VITE_RADIUS_API=https://radius-api.onrender.com npm run build
+VITE_RADIUS_API=https://radius-api-rcj0.onrender.com npm run build
 cp vercel.json dist/
 cd dist && vercel deploy --prod --yes --name radius-plans
 ```
