@@ -32,4 +32,4 @@ Paste or drop the output of `terraform show -json plan.out`. Everything happens 
 
 ## Done means
 
-A reviewer drops a plan for a rename-plus-change pull request and in under a minute sees that the database will be replaced because `engine_version` crossed a major version, that the queue rename needs a `moved` block (and copies it), and that a security group now accepts SSH from anywhere.
+A reviewer drops a plan for a rename-plus-change pull request and in under a minute sees that the database will be replaced because turning on `storage_encrypted` forces a new instance, that the queue rename needs a `moved` block (and copies it), and that a security group now accepts SSH from anywhere.
