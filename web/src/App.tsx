@@ -183,7 +183,7 @@ export function App() {
             <>
               <button type="button" className="btn btn-on-dark" onClick={copyComment}>
                 {copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
-                {copied ? 'Copied' : <><span className="wide-only">Copy </span>comment</>}
+                {copied ? 'Copied' : <span><span className="wide-only">Copy comment</span><span className="narrow-only">Comment</span></span>}
               </button>
               {!shared && (
                 <button type="button" className="btn btn-on-dark" onClick={() => openTab('share')}>

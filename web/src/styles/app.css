@@ -196,6 +196,14 @@ select {
   font-size: 0.875rem;
 }
 
+.narrow-only {
+  display: none;
+}
+
+.error code {
+  white-space: nowrap;
+}
+
 .error {
   padding: var(--s-2) var(--s-3);
   border: 1px solid var(--danger);
@@ -1345,6 +1353,10 @@ select {
   .top-actions .btn svg,
   .wide-only {
     display: none;
+  }
+
+  .narrow-only {
+    display: inline;
   }
 
   .band {

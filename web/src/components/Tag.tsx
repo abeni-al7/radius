@@ -71,8 +71,8 @@ export function Tag({ finding: f, number, target, onResource }: Props) {
                   <th scope="row">
                     <code>{breakable(e.path)}</code>
                   </th>
-                  <td data-label="Before">{e.before ? <code>{breakable(e.before)}</code> : <span className="none">none</span>}</td>
-                  <td data-label="After">{e.after ? <code>{breakable(e.after)}</code> : <span className="none">left out</span>}</td>
+                  <td data-label="Before">{e.before ? <code>{e.before}</code> : <span className="none">none</span>}</td>
+                  <td data-label="After">{e.after ? <code>{e.after}</code> : <span className="none">left out</span>}</td>
                 </tr>
               ))}
             </tbody>
