@@ -2,16 +2,19 @@ import { Check, Copy, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { movedBlock, RULES, type Finding } from '@radius/core'
 import { FIX, SEVERITY } from '../lib/format.ts'
+import { breakable, withAddresses } from '../lib/text.tsx'
 
 interface Props {
   finding: Finding
   number: number
+  /** True for a moment after a lock jumps here. */
+  target?: boolean
   /** Selects the resource in the table; absent on a shared review, which has no plan. */
   onResource?: (address: string) => void
 }
 
 /** One finding, hung on its resource as a safety tag: signal band, then fixed fields. */
-export function Tag({ finding: f, number, onResource }: Props) {
+export function Tag({ finding: f, number, target, onResource }: Props) {
   const [copied, setCopied] = useState(false)
   const block = f.moved ? movedBlock(f.moved) : ''
   const rest = f.title.startsWith(f.address) ? f.title.slice(f.address.length).replace(/^:\s*/, ': ') : null
@@ -27,7 +30,7 @@ export function Tag({ finding: f, number, onResource }: Props) {
   }
 
   return (
-    <article className={`tag tag-${f.severity}`} id={`tag-${number}`} tabIndex={-1} aria-labelledby={`tag-${number}-title`}>
+    <article className={`tag tag-${f.severity}${target ? ' is-target' : ''}`} id={`tag-${number}`} tabIndex={-1} aria-labelledby={`tag-${number}-title`}>
       <header className="tag-band">
         <span className="grommet" aria-hidden="true" />
         {f.severity !== 'note' && <TriangleAlert className="tag-alert" size={20} strokeWidth={2.4} aria-hidden="true" />}
@@ -41,15 +44,15 @@ export function Tag({ finding: f, number, onResource }: Props) {
             <>
               {onResource ? (
                 <button type="button" className="addr addr-link" onClick={() => onResource(f.address)}>
-                  {f.address}
+                  {breakable(f.address)}
                 </button>
               ) : (
-                <code className="addr">{f.address}</code>
+                <code className="addr">{breakable(f.address)}</code>
               )}
-              {rest}
+              {withAddresses(rest)}
             </>
           ) : (
-            f.title
+            withAddresses(f.title)
           )}
         </h3>
         <p className="tag-detail">{f.detail}</p>
@@ -66,10 +69,10 @@ export function Tag({ finding: f, number, onResource }: Props) {
               {f.evidence.map((e, i) => (
                 <tr key={i}>
                   <th scope="row">
-                    <code>{e.path}</code>
+                    <code>{breakable(e.path)}</code>
                   </th>
-                  <td>{e.before ? <code>{e.before}</code> : <span className="none">none</span>}</td>
-                  <td>{e.after ? <code>{e.after}</code> : <span className="none">left out</span>}</td>
+                  <td data-label="Before">{e.before ? <code>{breakable(e.before)}</code> : <span className="none">none</span>}</td>
+                  <td data-label="After">{e.after ? <code>{breakable(e.after)}</code> : <span className="none">left out</span>}</td>
                 </tr>
               ))}
             </tbody>

@@ -53,15 +53,17 @@ export function Band({ verdict, counts, findings, onLock }: Props) {
 
       {holds.length > 0 ? (
         <div className="hasp" role="group" aria-label={`${holds.length} ${holds.length === 1 ? 'lock' : 'locks'} on this plan`}>
-          <span className="hasp-bar" aria-hidden="true" />
-          {shown.map(({ f, n }) => (
-            <button key={f.id} type="button" className="lock" onClick={() => onLock(n)} title={f.title}>
-              <Padlock n={n} />
-              <span className="sr-only">
-                Lock {n}: {f.title}. Go to tag T{n}.
-              </span>
-            </button>
-          ))}
+          <div className="hasp-locks">
+            <span className="hasp-bar" aria-hidden="true" />
+            {shown.map(({ f, n }) => (
+              <button key={f.id} type="button" className="lock" onClick={() => onLock(n)} title={f.title}>
+                <Padlock n={n} />
+                <span className="sr-only">
+                  Lock {n}: {f.title}. Go to tag T{n}.
+                </span>
+              </button>
+            ))}
+          </div>
           {holds.length > MAX_LOCKS && <span className="lock-more">+{holds.length - MAX_LOCKS}</span>}
           <span className="hasp-caption">
             {holds.length} {holds.length === 1 ? 'lock' : 'locks'}

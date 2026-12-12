@@ -2,6 +2,7 @@ import { ChevronRight } from 'lucide-react'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { diff, pathText, show, type Change, type Finding } from '@radius/core'
 import { ACTION } from '../lib/format.ts'
+import { breakable } from '../lib/text.tsx'
 
 interface Props {
   changes: Change[]
@@ -77,7 +78,7 @@ export function Resources({ changes, findings, open, onOpen, onTag }: Props) {
             <tbody key={module || 'root'}>
               <tr className="group">
                 <th colSpan={4} scope="colgroup">
-                  {module ? <code>{module}</code> : 'Root module'}
+                  {module ? <code>{breakable(module)}</code> : 'Root module'}
                   <span className="group-count">{list.length}</span>
                 </th>
               </tr>
@@ -99,11 +100,11 @@ export function Resources({ changes, findings, open, onOpen, onTag }: Props) {
                       <td className="addr-cell">
                         <button type="button" className="row-toggle" aria-expanded={isOpen} onClick={() => onOpen(isOpen ? null : c.address)}>
                           <ChevronRight size={16} className="chev" aria-hidden="true" />
-                          <code>{local}</code>
+                          <code>{breakable(local)}</code>
                         </button>
                         {c.previousAddress && c.previousAddress !== c.address && (
                           <span className="from">
-                            from <code>{c.previousAddress}</code>
+                            from <code>{breakable(c.previousAddress)}</code>
                           </span>
                         )}
                       </td>
@@ -148,7 +149,7 @@ function Diff({ change }: { change: Change }) {
           {leaves.slice(0, 200).map((l) => (
             <div key={pathText(l.path)} className={l.forcesReplacement ? 'forces' : undefined}>
               <dt>
-                <code>{pathText(l.path)}</code>
+                <code>{breakable(pathText(l.path))}</code>
                 {l.forcesReplacement && <span className="flag flag-forces">forces replacement</span>}
                 {l.sensitive && <span className="flag">sensitive</span>}
               </dt>

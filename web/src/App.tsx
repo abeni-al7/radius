@@ -1,5 +1,5 @@
-import { FolderOpen, Link2, MessageSquareText, Sparkles } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { BookOpenText, Check, Copy, FolderOpen, Link2 } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { countsLine, EXAMPLES, markdown, toShared, type Finding, type Report, type Severity, type SharedReview } from '@radius/core'
 import { Band } from './components/Band.tsx'
 import { Intake } from './components/Intake.tsx'
@@ -47,6 +47,10 @@ export function App() {
   const [filter, setFilter] = useState<Filter>('all')
   const [openResource, setOpenResource] = useState<string | null>(null)
   const [madeLink, setMadeLink] = useState<string | null>(null)
+  const [target, setTarget] = useState<number | null>(null)
+  const [copied, setCopied] = useState(false)
+  const timers = useRef<number[]>([])
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
   const review = useCallback(async (text: string, from: string) => {
     if (!text.trim()) return
@@ -110,15 +114,42 @@ export function App() {
   const md = useMemo(() => (view ? markdown(view.report) : ''), [view])
   const line = view ? countsLine(view.report.counts) : ''
 
+  const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') as ScrollBehavior
+
   const goToTag = useCallback((n: number) => {
     setFilter('all')
+    setTarget(n)
+    timers.current.push(window.setTimeout(() => setTarget((t) => (t === n ? null : t)), 1800))
     requestAnimationFrame(() => {
       const el = document.getElementById(`tag-${n}`)
       if (!el) return
-      el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+      el.scrollIntoView({ block: 'start', behavior: smooth() })
       el.focus({ preventScroll: true })
     })
   }, [])
+
+  /** Switches the side tab and brings it into view, which matters when the panel sits below the tags. */
+  const openTab = useCallback((t: Tab) => {
+    setTab(t)
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`tab-${t}`)
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      if (r.top < 60 || r.bottom > window.innerHeight) el.scrollIntoView({ block: 'start', behavior: smooth() })
+      el.focus({ preventScroll: true })
+    })
+  }, [])
+
+  const copyComment = async () => {
+    try {
+      await navigator.clipboard.writeText(md)
+    } catch {
+      openTab('comment')
+      return
+    }
+    setCopied(true)
+    timers.current.push(window.setTimeout(() => setCopied(false), 1600))
+  }
 
   const goToResource = useCallback((address: string) => {
     setTab('resources')
@@ -150,28 +181,30 @@ export function App() {
         <nav className="top-actions" aria-label="Plan">
           {!showIntake && view && (
             <>
-              <button type="button" className="btn btn-on-dark" onClick={() => setTab('comment')}>
-                <MessageSquareText size={18} aria-hidden="true" />
-                Comment
+              <button type="button" className="btn btn-on-dark" onClick={copyComment}>
+                {copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+                {copied ? 'Copied' : <><span className="wide-only">Copy </span>comment</>}
               </button>
               {!shared && (
-                <button type="button" className="btn btn-on-dark" onClick={() => setTab('share')}>
+                <button type="button" className="btn btn-on-dark" onClick={() => openTab('share')}>
                   <Link2 size={18} aria-hidden="true" />
                   Share
                 </button>
               )}
-              <button type="button" className="btn btn-on-dark" onClick={() => setTab('explain')}>
-                <Sparkles size={18} aria-hidden="true" />
+              <button type="button" className="btn btn-on-dark" onClick={() => openTab('explain')}>
+                <BookOpenText size={18} aria-hidden="true" />
                 Explain
               </button>
             </>
           )}
-          {!showIntake && (
-            <button type="button" className="btn btn-on-dark btn-strong" onClick={() => setIntake(true)}>
-              <FolderOpen size={18} aria-hidden="true" />
-              Open plan
-            </button>
-          )}
+          <button
+            type="button"
+            className="btn btn-on-dark btn-strong"
+            onClick={() => (showIntake ? document.getElementById('plan-file')?.click() : setIntake(true))}
+          >
+            <FolderOpen size={18} aria-hidden="true" />
+            Open plan
+          </button>
         </nav>
       </header>
 
@@ -214,7 +247,7 @@ export function App() {
                     <p>No resource holding data is destroyed or replaced, no rename is missing a moved block, and no access or safeguard changes. Read the resource list for the routine changes.</p>
                   </div>
                 ) : (
-                  shown.map(({ f, n }) => <Tag key={f.id} finding={f} number={n} onResource={report ? goToResource : undefined} />)
+                  shown.map(({ f, n }) => <Tag key={f.id} finding={f} number={n} target={target === n} onResource={report ? goToResource : undefined} />)
                 )}
                 {report && (
                   <p className="tags-foot">

@@ -2,6 +2,7 @@ import { FileJson, FolderOpen } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { EXAMPLES, MAX_PLAN_BYTES } from '@radius/core'
 import { bytes } from '../lib/format.ts'
+import { withCode } from '../lib/text.tsx'
 
 interface Props {
   busy: boolean
@@ -45,7 +46,12 @@ export function Intake({ busy, error, onText, onExample }: Props) {
           void readFile(e.dataTransfer.files[0])
         }}
       >
-        <FileJson size={40} strokeWidth={1.6} aria-hidden="true" />
+        <div className="drop-band" aria-hidden="true">
+          <span className="grommet" />
+          <span className="tag-signal">Plan</span>
+          <span className="tag-rule">Waiting for a plan to tag</span>
+        </div>
+        <FileJson size={40} strokeWidth={1.6} aria-hidden="true" className="drop-icon" />
         <h2>Drop a plan to review it</h2>
         <p>Radius reads the JSON form of a saved plan. Make one with:</p>
         <pre className="command">
@@ -56,6 +62,7 @@ export function Intake({ busy, error, onText, onExample }: Props) {
           Open plan.json
         </button>
         <input
+          id="plan-file"
           ref={input}
           type="file"
           accept=".json,application/json"
@@ -86,7 +93,7 @@ export function Intake({ busy, error, onText, onExample }: Props) {
         </button>
         {shown && (
           <p className="error" role="alert">
-            {shown}
+            {withCode(shown)}
           </p>
         )}
 
