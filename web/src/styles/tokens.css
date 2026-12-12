@@ -1,0 +1,46 @@
+/* Radius: ANSI Z535 safety tags on a graphite shell. Signal colours carry
+   severity only; everything else is graphite, steel and card stock. */
+:root {
+  --graphite: #24282c;
+  --graphite-2: #33383d;
+  --graphite-3: #4a5157;
+  --on-graphite: #f3f4f2;
+  --on-graphite-2: #bec4c8;
+
+  --steel: #e7e9e7;
+  --steel-2: #d6dad8;
+  --steel-3: #aeb5b3;
+  --card: #ffffff;
+  --ink: #16191c;
+  --ink-2: #4b5258;
+  --ink-3: #6a7177;
+
+  /* Signal colours, after ANSI Z535.1. */
+  --danger: #c8102e;
+  --danger-ink: #a50d26;
+  --danger-wash: #fbe9ec;
+  --warning: #ff7a00;
+  --warning-ink: #9c4700;
+  --warning-wash: #fff1e3;
+  --notice: #0057b8;
+  --notice-ink: #0057b8;
+  --notice-wash: #e7f0fa;
+  --safe: #007a33;
+  --safe-wash: #e5f3ea;
+
+  --sans: 'Barlow', system-ui, sans-serif;
+  --cond: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+  --code: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  --r: 2px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 140ms;
+}

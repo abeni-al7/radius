@@ -6,7 +6,7 @@ A plain-language summary helps a reviewer who does not know the provider. Runnin
 
 ## Decision
 
-Explain calls Gemini from the page with a key the person pastes. The key stays in the tab's session storage unless they choose to remember it on this device. The prompt holds rule names, severities, addresses, finding titles and attribute paths, never attribute values, and asks the model to cite findings by number. The page shows which numbers it cited and flags any number that does not exist.
+Explain calls Gemini from the page with a key the person pastes. The key stays in the tab's session storage unless they choose to remember it on this device. The prompt holds rule names, severities, addresses, finding titles (which can name a port, a role or an ACL) and attribute paths, never the before and after values, and asks the model to cite findings by number. The page shows which numbers it cited and flags any number that does not exist.
 
 ## Consequences
 

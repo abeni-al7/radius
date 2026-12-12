@@ -69,7 +69,7 @@
    "rule": "protection",
    "severity": "review",
    "address": "aws_s3_bucket_versioning.exports",
-   "title": "aws_s3_bucket_versioning.exports: versioning is suspended, so overwritten and deleted objects cannot be recovered",
+   "title": "aws_s3_bucket_versioning.exports suspends versioning",
    "detail": "Versioning is suspended, so overwritten and deleted objects cannot be recovered.",
    "evidence": [
     {

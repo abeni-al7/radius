@@ -77,7 +77,7 @@ export function diff(c: Change): Leaf[] {
 
 /** A short printable form of a value for findings and comments. Never prints more than it must. */
 export function show(v: Json | undefined, max = 60): string {
-  if (v === undefined) return '(known after apply)'
+  if (v === undefined) return '(none)'
   if (v === null) return 'null'
   if (v === MASK) return MASK
   const s = JSON.stringify(v)

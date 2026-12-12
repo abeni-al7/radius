@@ -87,7 +87,7 @@ export function similarity(before: Json, after: Json, afterUnknown: Json): numbe
   return total ? same / total : 0
 }
 
-const ev = (l: Leaf): Evidence => ({ path: pathText(l.path), before: show(l.before), after: show(l.after) })
+const ev = (l: Leaf): Evidence => ({ path: pathText(l.path), before: show(l.before), after: l.unknown ? '(known after apply)' : show(l.after) })
 
 const OPEN_V4 = '0.0.0.0/0'
 const OPEN_V6 = '::/0'
@@ -176,15 +176,15 @@ function broadGrants(policy: Json | undefined): Set<string> {
 const ADMIN_POLICIES = /arn:aws:iam::aws:policy\/(AdministratorAccess|PowerUserAccess|IAMFullAccess)$/
 const ADMIN_ROLES = /^roles\/(owner|editor|iam\.securityAdmin|resourcemanager\.projectIamAdmin)$|^(Owner|Contributor|User Access Administrator)$/
 
-const PROTECTION: { path: RegExp; from: (v: Json | undefined) => boolean; to: (v: Json | undefined) => boolean; what: string; severity: Severity }[] = [
-  { path: /^deletion_protection(_enabled)?$/, from: (v) => v === true || v === 'ENABLED', to: (v) => v === false || v === 'DISABLED', what: 'Deletion protection is turned off.', severity: 'hold' },
-  { path: /^skip_final_snapshot$/, from: (v) => v === false, to: (v) => v === true, what: 'No final snapshot will be taken if this database is deleted.', severity: 'review' },
-  { path: /^(backup_retention_period|backup_retention_days)$/, from: (v) => typeof v === 'number' && v > 0, to: (v) => v === 0, what: 'Automated backups are turned off.', severity: 'hold' },
-  { path: /^(storage_encrypted|encrypted)$/, from: (v) => v === true, to: (v) => v === false, what: 'Encryption at rest is turned off.', severity: 'review' },
-  { path: /^force_destroy$/, from: (v) => v !== true, to: (v) => v === true, what: 'force_destroy lets Terraform delete the bucket with everything in it.', severity: 'review' },
-  { path: /^versioning_configuration\[0\]\.status$|^versioning\[0\]\.enabled$/, from: (v) => v === 'Enabled' || v === true, to: (v) => v === 'Suspended' || v === 'Disabled' || v === false, what: 'Versioning is suspended, so overwritten and deleted objects cannot be recovered.', severity: 'review' },
-  { path: /^point_in_time_recovery\[0\]\.enabled$/, from: (v) => v === true, to: (v) => v === false, what: 'Point-in-time recovery is turned off.', severity: 'hold' },
-  { path: /^prevent_destroy$|^termination_protection$|^disable_api_termination$/, from: (v) => v === true, to: (v) => v === false, what: 'Termination protection is turned off.', severity: 'review' },
+const PROTECTION: { path: RegExp; from: (v: Json | undefined) => boolean; to: (v: Json | undefined) => boolean; title: string; what: string; severity: Severity }[] = [
+  { path: /^deletion_protection(_enabled)?$/, from: (v) => v === true || v === 'ENABLED', to: (v) => v === false || v === 'DISABLED', title: 'turns off deletion protection', what: 'Deletion protection is turned off.', severity: 'hold' },
+  { path: /^skip_final_snapshot$/, from: (v) => v === false, to: (v) => v === true, title: 'skips the final snapshot', what: 'No final snapshot will be taken if this database is deleted.', severity: 'review' },
+  { path: /^(backup_retention_period|backup_retention_days)$/, from: (v) => typeof v === 'number' && v > 0, to: (v) => v === 0, title: 'turns off automated backups', what: 'Automated backups are turned off.', severity: 'hold' },
+  { path: /^(storage_encrypted|encrypted)$/, from: (v) => v === true, to: (v) => v === false, title: 'turns off encryption at rest', what: 'Encryption at rest is turned off.', severity: 'review' },
+  { path: /^force_destroy$/, from: (v) => v !== true, to: (v) => v === true, title: 'turns on force_destroy', what: 'force_destroy lets Terraform delete the bucket with everything in it.', severity: 'review' },
+  { path: /^versioning_configuration\[0\]\.status$|^versioning\[0\]\.enabled$/, from: (v) => v === 'Enabled' || v === true, to: (v) => v === 'Suspended' || v === 'Disabled' || v === false, title: 'suspends versioning', what: 'Versioning is suspended, so overwritten and deleted objects cannot be recovered.', severity: 'review' },
+  { path: /^point_in_time_recovery\[0\]\.enabled$/, from: (v) => v === true, to: (v) => v === false, title: 'turns off point-in-time recovery', what: 'Point-in-time recovery is turned off.', severity: 'hold' },
+  { path: /^prevent_destroy$|^termination_protection$|^disable_api_termination$/, from: (v) => v === true, to: (v) => v === false, title: 'turns off termination protection', what: 'Termination protection is turned off.', severity: 'review' },
 ]
 
 export function review(plan: Plan): Finding[] {
@@ -311,7 +311,7 @@ export function review(plan: Plan): Finding[] {
           const p = pathText(l.path)
           for (const rule of PROTECTION) {
             if (rule.path.test(p) && rule.from(l.before) && rule.to(l.after)) {
-              add({ rule: 'protection', severity: rule.severity, address: c.address, title: `${c.address}: ${rule.what.replace(/\.$/, '').toLowerCase()}`, detail: rule.what, evidence: [ev(l)] })
+              add({ rule: 'protection', severity: rule.severity, address: c.address, title: `${c.address} ${rule.title}`, detail: rule.what, evidence: [ev(l)] })
             }
           }
         }
