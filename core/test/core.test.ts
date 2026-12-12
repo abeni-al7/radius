@@ -3,6 +3,7 @@ import { diff, MASK } from '../src/diff.ts'
 import { ordersPlan, tagsPlan } from '../src/examples.ts'
 import { kindOf, parsePlan, PlanError, splitAddress, type Plan } from '../src/plan.ts'
 import { analyse, markdown } from '../src/report.ts'
+import { checkShared, ShareError, toShared } from '../src/share.ts'
 import { isStateful, review, similarity } from '../src/rules.ts'
 
 const planOf = (changes: object[]): Plan => parsePlan(JSON.stringify({ format_version: '1.2', terraform_version: '1.9.8', resource_changes: changes }))
@@ -159,5 +160,30 @@ describe('the comment', () => {
   it('escapes pipes in addresses', () => {
     const md = markdown(analyse(planOf([rc('aws_s3_bucket.a["x|y"]', ['delete'], { bucket: 'a' }, null)])))
     expect(md).toContain('x\\|y')
+  })
+})
+
+describe('sharing', () => {
+  const r = analyse(parsePlan(JSON.stringify(ordersPlan)))
+
+  it('matches the fixture the Go server tests read', async () => {
+    const { readFileSync } = await import('node:fs')
+    const fixture = JSON.parse(readFileSync(new URL('../../server/internal/api/testdata/orders-review.json', import.meta.url), 'utf8'))
+    expect(toShared(r, 'Orders service: queue moved into a module', true)).toEqual(fixture)
+  })
+
+  it('drops values when asked and keeps paths', () => {
+    const s = toShared(r, 'x', false)
+    expect(s.findings.flatMap((f) => f.evidence).every((e) => e.before === '' && e.after === '' && e.path)).toBe(true)
+    expect(JSON.stringify(s)).not.toContain('0.0.0.0/0')
+  })
+
+  it('rebuilds from known fields and refuses the unknown', () => {
+    const s = toShared(r, 'x', true)
+    const extra = { ...s, plan: { secret: 1 }, findings: [{ ...s.findings[0], html: '<b>' }] }
+    expect(JSON.stringify(checkShared(extra))).not.toMatch(/secret|html/)
+    expect(() => checkShared({ ...s, verdict: 'ship' })).toThrow(ShareError)
+    expect(() => checkShared({ ...s, findings: [{ ...s.findings[0], rule: 'x' }] })).toThrow(ShareError)
+    expect(() => checkShared({ ...s, title: 'a\u0000b' })).toThrow(ShareError)
   })
 })

@@ -1,0 +1,111 @@
+{
+ "v": 1,
+ "title": "Orders service: queue moved into a module",
+ "terraformVersion": "1.9.8",
+ "verdict": "hold",
+ "counts": {
+  "create": 2,
+  "update": 5,
+  "replace": 2,
+  "delete": 1,
+  "move": 1
+ },
+ "findings": [
+  {
+   "rule": "stateful-replace",
+   "severity": "hold",
+   "address": "aws_db_instance.orders",
+   "title": "aws_db_instance.orders is replaced because storage_encrypted changed",
+   "detail": "The old object is destroyed before the new one is created. Its data does not move to the new object.",
+   "evidence": [
+    {
+     "path": "storage_encrypted",
+     "before": "false",
+     "after": "true"
+    }
+   ]
+  },
+  {
+   "rule": "exposure",
+   "severity": "hold",
+   "address": "aws_security_group.bastion",
+   "title": "aws_security_group.bastion accepts port 22 from anywhere",
+   "detail": "Admin, database and cache ports open to the internet are scanned within minutes.",
+   "evidence": [
+    {
+     "path": "ingress",
+     "before": "",
+     "after": "tcp port 22 from 0.0.0.0/0"
+    }
+   ]
+  },
+  {
+   "rule": "refactor",
+   "severity": "hold",
+   "address": "aws_sqs_queue.jobs",
+   "title": "aws_sqs_queue.jobs is destroyed and module.queues.aws_sqs_queue.jobs created with 100% of the same settings",
+   "detail": "This resource holds data. If this is a rename or a move, add a moved block so Terraform keeps the existing object.",
+   "evidence": [],
+   "moved": {
+    "from": "aws_sqs_queue.jobs",
+    "to": "module.queues.aws_sqs_queue.jobs"
+   }
+  },
+  {
+   "rule": "iam",
+   "severity": "review",
+   "address": "aws_iam_role_policy.worker",
+   "title": "aws_iam_role_policy.worker now grants every s3 action (\"s3:*\"), every resource (\"*\")",
+   "detail": "Narrow the actions and resources to what the workload uses.",
+   "evidence": [
+    {
+     "path": "policy",
+     "before": "(narrower)",
+     "after": "every s3 action (\"s3:*\"); every resource (\"*\")"
+    }
+   ]
+  },
+  {
+   "rule": "protection",
+   "severity": "review",
+   "address": "aws_s3_bucket_versioning.exports",
+   "title": "aws_s3_bucket_versioning.exports: versioning is suspended, so overwritten and deleted objects cannot be recovered",
+   "detail": "Versioning is suspended, so overwritten and deleted objects cannot be recovered.",
+   "evidence": [
+    {
+     "path": "versioning_configuration[0].status",
+     "before": "\"Enabled\"",
+     "after": "\"Suspended\""
+    }
+   ]
+  },
+  {
+   "rule": "replace",
+   "severity": "note",
+   "address": "aws_instance.web[0]",
+   "title": "aws_instance.web[0] is replaced because ami changed",
+   "detail": "The new object is created before the old one is destroyed.",
+   "evidence": [
+    {
+     "path": "ami",
+     "before": "\"ami-0a1b2c3d4e5f60001\"",
+     "after": "\"ami-0a1b2c3d4e5f60002\""
+    }
+   ]
+  },
+  {
+   "rule": "secret",
+   "severity": "note",
+   "address": "aws_secretsmanager_secret_version.stripe",
+   "title": "aws_secretsmanager_secret_version.stripe changes secret_string",
+   "detail": "The value is sensitive, so Radius does not show it.",
+   "evidence": [
+    {
+     "path": "secret_string",
+     "before": "(sensitive)",
+     "after": "(sensitive)"
+    }
+   ]
+  }
+ ]
+}
