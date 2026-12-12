@@ -511,7 +511,7 @@ select {
   right: 0;
   height: 10px;
   border: 1px solid color-mix(in srgb, var(--graphite) 60%, var(--card));
-  border-radius: 2px;
+  border-radius: var(--r);
   background: var(--graphite);
 }
 
@@ -1293,9 +1293,8 @@ select {
   .brand-line {
     display: none;
   }
-}
 
-@media (max-width: 1180px) {
+
   .work {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1313,6 +1312,7 @@ select {
     scroll-margin-top: 76px;
   }
 }
+
 
 @media (max-width: 960px) {
   .intake {
@@ -1475,6 +1475,7 @@ select {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation: none !important;
     scroll-behavior: auto !important;
   }
 }

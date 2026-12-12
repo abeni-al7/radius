@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T15:22:26+00:00",
+  "title": "Design System: Radius",
+  "extensions": {
+    "colorMeta": {
+      "graphite": {
+        "role": "primary",
+        "displayName": "Lockout Graphite",
+        "canonical": "oklch(27.4% 0.009 248)",
+        "tonalRamp": [
+          "oklch(15% 0.002 248)",
+          "oklch(26% 0.004 248)",
+          "oklch(38% 0.006 248)",
+          "oklch(49% 0.008 248)",
+          "oklch(61% 0.008 248)",
+          "oklch(72% 0.006 248)",
+          "oklch(84% 0.004 248)",
+          "oklch(95% 0.002 248)"
+        ]
+      },
+      "graphite-2": {
+        "role": "neutral",
+        "displayName": "Graphite 2",
+        "canonical": "oklch(33.8% 0.011 248)",
+        "tonalRamp": [
+          "oklch(15% 0.002 248)",
+          "oklch(26% 0.005 248)",
+          "oklch(38% 0.007 248)",
+          "oklch(49% 0.010 248)",
+          "oklch(61% 0.010 248)",
+          "oklch(72% 0.007 248)",
+          "oklch(84% 0.005 248)",
+          "oklch(95% 0.002 248)"
+        ]
+      },
+      "graphite-3": {
+        "role": "neutral",
+        "displayName": "Graphite 3",
+        "canonical": "oklch(43.1% 0.013 244)",
+        "tonalRamp": [
+          "oklch(15% 0.003 244)",
+          "oklch(26% 0.006 244)",
+          "oklch(38% 0.009 244)",
+          "oklch(49% 0.012 244)",
+          "oklch(61% 0.012 244)",
+          "oklch(72% 0.009 244)",
+          "oklch(84% 0.006 244)",
+          "oklch(95% 0.003 244)"
+        ]
+      },
+      "on-graphite": {
+        "role": "neutral",
+        "displayName": "On Graphite",
+        "canonical": "oklch(96.6% 0.003 128)",
+        "tonalRamp": [
+          "oklch(15% 0.001 128)",
+          "oklch(26% 0.001 128)",
+          "oklch(38% 0.002 128)",
+          "oklch(49% 0.003 128)",
+          "oklch(61% 0.003 128)",
+          "oklch(72% 0.002 128)",
+          "oklch(84% 0.001 128)",
+          "oklch(95% 0.001 128)"
+        ]
+      },
+      "on-graphite-2": {
+        "role": "neutral",
+        "displayName": "On Graphite 2",
+        "canonical": "oklch(81.7% 0.009 237)",
+        "tonalRamp": [
+          "oklch(15% 0.002 237)",
+          "oklch(26% 0.004 237)",
+          "oklch(38% 0.006 237)",
+          "oklch(49% 0.008 237)",
+          "oklch(61% 0.008 237)",
+          "oklch(72% 0.006 237)",
+          "oklch(84% 0.004 237)",
+          "oklch(95% 0.002 237)"
+        ]
+      },
+      "steel": {
+        "role": "neutral",
+        "displayName": "Steel",
+        "canonical": "oklch(93.2% 0.003 146)",
+        "tonalRamp": [
+          "oklch(15% 0.001 146)",
+          "oklch(26% 0.001 146)",
+          "oklch(38% 0.002 146)",
+          "oklch(49% 0.003 146)",
+          "oklch(61% 0.003 146)",
+          "oklch(72% 0.002 146)",
+          "oklch(84% 0.001 146)",
+          "oklch(95% 0.001 146)"
+        ]
+      },
+      "steel-2": {
+        "role": "neutral",
+        "displayName": "Steel 2",
+        "canonical": "oklch(88.5% 0.005 165)",
+        "tonalRamp": [
+          "oklch(15% 0.001 165)",
+          "oklch(26% 0.002 165)",
+          "oklch(38% 0.003 165)",
+          "oklch(49% 0.005 165)",
+          "oklch(61% 0.005 165)",
+          "oklch(72% 0.003 165)",
+          "oklch(84% 0.002 165)",
+          "oklch(95% 0.001 165)"
+        ]
+      },
+      "steel-3": {
+        "role": "neutral",
+        "displayName": "Steel 3",
+        "canonical": "oklch(76.7% 0.008 177)",
+        "tonalRamp": [
+          "oklch(15% 0.002 177)",
+          "oklch(26% 0.004 177)",
+          "oklch(38% 0.005 177)",
+          "oklch(49% 0.007 177)",
+          "oklch(61% 0.007 177)",
+          "oklch(72% 0.005 177)",
+          "oklch(84% 0.004 177)",
+          "oklch(95% 0.002 177)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(21.2% 0.008 248)",
+        "tonalRamp": [
+          "oklch(15% 0.002 248)",
+          "oklch(26% 0.003 248)",
+          "oklch(38% 0.005 248)",
+          "oklch(49% 0.007 248)",
+          "oklch(61% 0.007 248)",
+          "oklch(72% 0.005 248)",
+          "oklch(84% 0.003 248)",
+          "oklch(95% 0.002 248)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "oklch(43.5% 0.013 244)",
+        "tonalRamp": [
+          "oklch(15% 0.003 244)",
+          "oklch(26% 0.006 244)",
+          "oklch(38% 0.009 244)",
+          "oklch(49% 0.012 244)",
+          "oklch(61% 0.012 244)",
+          "oklch(72% 0.009 244)",
+          "oklch(84% 0.006 244)",
+          "oklch(95% 0.003 244)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "oklch(54.5% 0.013 244)",
+        "tonalRamp": [
+          "oklch(15% 0.003 244)",
+          "oklch(26% 0.005 244)",
+          "oklch(38% 0.008 244)",
+          "oklch(49% 0.011 244)",
+          "oklch(61% 0.011 244)",
+          "oklch(72% 0.008 244)",
+          "oklch(84% 0.005 244)",
+          "oklch(95% 0.003 244)"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Danger Red",
+        "canonical": "oklch(53.0% 0.207 22)",
+        "tonalRamp": [
+          "oklch(15% 0.041 22)",
+          "oklch(26% 0.089 22)",
+          "oklch(38% 0.136 22)",
+          "oklch(49% 0.184 22)",
+          "oklch(61% 0.184 22)",
+          "oklch(72% 0.136 22)",
+          "oklch(84% 0.089 22)",
+          "oklch(95% 0.041 22)"
+        ]
+      },
+      "danger-ink": {
+        "role": "secondary",
+        "displayName": "Danger Ink",
+        "canonical": "oklch(46.1% 0.179 22)",
+        "tonalRamp": [
+          "oklch(15% 0.036 22)",
+          "oklch(26% 0.077 22)",
+          "oklch(38% 0.118 22)",
+          "oklch(49% 0.159 22)",
+          "oklch(61% 0.159 22)",
+          "oklch(72% 0.118 22)",
+          "oklch(84% 0.077 22)",
+          "oklch(95% 0.036 22)"
+        ]
+      },
+      "danger-wash": {
+        "role": "secondary",
+        "displayName": "Danger Wash",
+        "canonical": "oklch(94.9% 0.020 6)",
+        "tonalRamp": [
+          "oklch(15% 0.004 6)",
+          "oklch(26% 0.009 6)",
+          "oklch(38% 0.013 6)",
+          "oklch(49% 0.018 6)",
+          "oklch(61% 0.018 6)",
+          "oklch(72% 0.013 6)",
+          "oklch(84% 0.009 6)",
+          "oklch(95% 0.004 6)"
+        ]
+      },
+      "warning": {
+        "role": "tertiary",
+        "displayName": "Warning Orange",
+        "canonical": "oklch(72.3% 0.190 51)",
+        "tonalRamp": [
+          "oklch(15% 0.038 51)",
+          "oklch(26% 0.081 51)",
+          "oklch(38% 0.125 51)",
+          "oklch(49% 0.168 51)",
+          "oklch(61% 0.168 51)",
+          "oklch(72% 0.125 51)",
+          "oklch(84% 0.081 51)",
+          "oklch(95% 0.038 51)"
+        ]
+      },
+      "notice": {
+        "role": "tertiary",
+        "displayName": "Notice Blue",
+        "canonical": "oklch(47.4% 0.169 257)",
+        "tonalRamp": [
+          "oklch(15% 0.034 257)",
+          "oklch(26% 0.073 257)",
+          "oklch(38% 0.111 257)",
+          "oklch(49% 0.150 257)",
+          "oklch(61% 0.150 257)",
+          "oklch(72% 0.111 257)",
+          "oklch(84% 0.073 257)",
+          "oklch(95% 0.034 257)"
+        ]
+      },
+      "safe": {
+        "role": "tertiary",
+        "displayName": "Safe Green",
+        "canonical": "oklch(50.6% 0.142 149)",
+        "tonalRamp": [
+          "oklch(15% 0.028 149)",
+          "oklch(26% 0.061 149)",
+          "oklch(38% 0.093 149)",
+          "oklch(49% 0.126 149)",
+          "oklch(61% 0.126 149)",
+          "oklch(72% 0.093 149)",
+          "oklch(84% 0.061 149)",
+          "oklch(95% 0.028 149)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The verdict word in the verdict band only; 2.25rem under 680px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Intake headline; 1.75rem under 680px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section heads, tag signal word, wordmark."
+      },
+      "title-small": {
+        "displayName": "Title Small",
+        "purpose": "Rule name in tag bands, side tabs."
+      },
+      "count": {
+        "displayName": "Count",
+        "purpose": "Action counts in the verdict band."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose with tabular numerals."
+      },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "Tag titles; verdict sentence at weight 500."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Hints, footer, placard and evidence tables."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Evidence heads and tag field names, sentence case."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Addresses, attribute values, HCL."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tag-hang",
+        "value": "0 1px 0 var(--steel-3)",
+        "purpose": "The only shadow: a safety tag hanging off the board."
+      }
+    ],
+    "focus": [
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid var(--notice); outline-offset: 2px",
+        "purpose": "Global keyboard focus."
+      },
+      {
+        "name": "focus-on-dark",
+        "value": "outline-color: var(--on-graphite)",
+        "purpose": "Focus on top bar buttons."
+      },
+      {
+        "name": "tag-target",
+        "value": "outline: 3px solid var(--graphite); outline-offset: 3px",
+        "purpose": "A tag reached from a padlock or chip, or focused."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "House ease for every transition."
+      },
+      {
+        "name": "fast",
+        "value": "140ms",
+        "purpose": "Hover fills, border shifts, padlock lift, chevron turn."
+      },
+      {
+        "name": "arrive",
+        "value": "900ms brightness(1.35) to none on the tag band",
+        "purpose": "Marks the tag a padlock or chip jumped to."
+      },
+      {
+        "name": "lock-lift",
+        "value": "translateY(-2px)",
+        "purpose": "Padlock hover."
+      },
+      {
+        "name": "chevron-open",
+        "value": "rotate(90deg)",
+        "purpose": "Placard row expanded."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1180px",
+        "purpose": "Below: work area to one column, side column stops sticking, band counts wrap."
+      },
+      {
+        "name": "medium",
+        "value": "960px",
+        "purpose": "Below: intake to one column, plan source hidden."
+      },
+      {
+        "name": "narrow",
+        "value": "680px",
+        "purpose": "Below: top bar wraps, 16px gutters, band stacks, evidence tables become labelled rows."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action of a panel or the drop zone; graphite face.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copy comment</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:40px;padding:0 var(--s-4);border:1px solid var(--steel-3);border-radius:var(--r);background:var(--card);color:var(--ink);font:600 1rem/1.5 var(--sans);cursor:pointer;transition:background var(--fast) var(--ease),border-color var(--fast) var(--ease)}.ds-btn:focus-visible{outline:3px solid var(--notice);outline-offset:2px}.ds-btn-primary{border-color:var(--graphite);background:var(--graphite);color:var(--on-graphite)}.ds-btn-primary:hover{border-color:var(--graphite-3);background:var(--graphite-3)}"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Secondary actions on card or steel; white face, hairline border.",
+      "html": "<button class=\"ds-btn2\">Review pasted plan</button>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;gap:var(--s-2);min-height:40px;padding:0 var(--s-4);border:1px solid var(--steel-3);border-radius:var(--r);background:var(--card);color:var(--ink);font:600 1rem/1.5 var(--sans);cursor:pointer;transition:background var(--fast) var(--ease),border-color var(--fast) var(--ease)}.ds-btn2:hover{border-color:var(--ink-2);background:var(--steel)}.ds-btn2:focus-visible{outline:3px solid var(--notice);outline-offset:2px}"
+    },
+    {
+      "name": "Top Bar Buttons",
+      "kind": "button",
+      "refersTo": "button-on-dark",
+      "description": "Actions in the graphite bar; the main one is the strong variant.",
+      "html": "<div class=\"ds-bar\"><button class=\"ds-dark\">Share</button><button class=\"ds-dark ds-strong\">Open plan</button></div>",
+      "css": ".ds-bar{display:flex;gap:var(--s-2);padding:var(--s-2) var(--s-4);background:var(--graphite)}.ds-dark{min-height:40px;padding:0 var(--s-4);border:1px solid var(--graphite-3);border-radius:var(--r);background:transparent;color:var(--on-graphite);font:600 1rem/1.5 var(--sans);cursor:pointer;transition:background var(--fast) var(--ease)}.ds-dark:hover{background:var(--graphite-2);border-color:var(--on-graphite-2)}.ds-dark:focus-visible{outline:3px solid var(--on-graphite);outline-offset:2px}.ds-strong{background:var(--on-graphite);border-color:var(--on-graphite);color:var(--graphite)}.ds-strong:hover{background:var(--card);border-color:var(--card)}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive actions such as deleting a shared review.",
+      "html": "<button class=\"ds-danger\">Delete review</button>",
+      "css": ".ds-danger{min-height:40px;padding:0 var(--s-4);border:1px solid var(--danger);border-radius:var(--r);background:var(--card);color:var(--danger-ink);font:600 1rem/1.5 var(--sans);cursor:pointer}.ds-danger:hover{background:var(--danger-wash);border-color:var(--danger-ink)}.ds-danger:focus-visible{outline:3px solid var(--notice);outline-offset:2px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled input on card; blue border on focus.",
+      "html": "<label class=\"ds-field\"><span>Gemini API key</span><input class=\"ds-input\" placeholder=\"Paste your key\"></label>",
+      "css": ".ds-field{display:grid;gap:var(--s-1);font-family:var(--sans)}.ds-field>span{font-weight:600;font-size:.9375rem;color:var(--ink)}.ds-input{min-height:40px;padding:var(--s-2) var(--s-3);border:1px solid var(--steel-3);border-radius:var(--r);background:var(--card);color:var(--ink);font:400 1rem/1.5 var(--sans)}.ds-input:hover{border-color:var(--ink-3)}.ds-input:focus-visible{outline:3px solid var(--notice);outline-offset:0;border-color:var(--notice)}.ds-input::placeholder{color:var(--ink-3)}"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Side column tabs over a steel rule; graphite underline when selected.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" aria-selected=\"true\">Resources</button><button class=\"ds-tab\" aria-selected=\"false\">Comment</button><button class=\"ds-tab\" aria-selected=\"false\">Share</button></div>",
+      "css": ".ds-tabs{display:flex;border-bottom:2px solid var(--steel-3)}.ds-tab{min-height:44px;margin-bottom:-2px;padding:0 var(--s-4);border:0;border-bottom:3px solid transparent;background:none;color:var(--ink-2);font:600 1.0625rem/1 var(--cond);cursor:pointer}.ds-tab:hover{color:var(--ink)}.ds-tab[aria-selected=true]{border-bottom-color:var(--graphite);color:var(--ink)}.ds-tab:focus-visible{outline:3px solid var(--notice);outline-offset:2px}"
+    },
+    {
+      "name": "Severity Filter",
+      "kind": "nav",
+      "refersTo": "segment",
+      "description": "Segmented filter over the tags with counts; pressed segment is graphite.",
+      "html": "<div class=\"ds-filter\"><button class=\"ds-seg\" aria-pressed=\"true\">All <span>7</span></button><button class=\"ds-seg\" aria-pressed=\"false\">Hold <span>3</span></button><button class=\"ds-seg\" aria-pressed=\"false\">Review <span>2</span></button></div>",
+      "css": ".ds-filter{display:inline-flex;border:1px solid var(--steel-3);border-radius:var(--r);background:var(--card)}.ds-seg{min-height:36px;padding:0 var(--s-3);border:0;border-right:1px solid var(--steel-2);background:none;color:var(--ink);font:600 .9375rem/1 var(--sans);cursor:pointer}.ds-seg:last-child{border-right:0}.ds-seg:hover{background:var(--steel)}.ds-seg[aria-pressed=true]{background:var(--graphite);color:var(--on-graphite)}.ds-seg span{opacity:.75}.ds-seg:focus-visible{outline:3px solid var(--notice);outline-offset:2px}"
+    },
+    {
+      "name": "Tag Chips",
+      "kind": "chip",
+      "refersTo": "chip-hold",
+      "description": "T-number links from a placard row to its tag, in the severity colour.",
+      "html": "<span class=\"ds-chips\"><button class=\"ds-chip ds-hold\">T1</button><button class=\"ds-chip ds-review\">T4</button><button class=\"ds-chip ds-note\">T6</button></span>",
+      "css": ".ds-chips{display:flex;gap:4px}.ds-chip{min-width:34px;min-height:24px;padding:0 6px;border:0;border-radius:var(--r);font:700 .8125rem/24px var(--cond);cursor:pointer}.ds-chip:focus-visible{outline:3px solid var(--notice);outline-offset:2px}.ds-hold{background:var(--danger);color:var(--card)}.ds-review{background:var(--warning);color:var(--ink)}.ds-note{background:var(--notice);color:var(--card)}"
+    },
+    {
+      "name": "Safety Tag",
+      "kind": "card",
+      "refersTo": "tag",
+      "description": "One finding: signal band with grommet, word, rule and T-number, then fixed fields.",
+      "html": "<article class=\"ds-tag\"><header class=\"ds-tag-band\"><span class=\"ds-grommet\"></span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg><span class=\"ds-signal\">Hold</span><span class=\"ds-rule\">Data replaced</span><span class=\"ds-no\">T1</span></header><div class=\"ds-tag-body\"><h3><code>aws_db_instance.orders</code> is replaced because storage_encrypted changed</h3><p class=\"ds-detail\">The old object is destroyed before the new one is created.</p><div class=\"ds-fix\"><span>Do this</span><p>Plan the data migration first.</p></div></div></article>",
+      "css": ".ds-tag{border:1px solid var(--steel-3);background:var(--card);box-shadow:0 1px 0 var(--steel-3);font-family:var(--sans);color:var(--ink)}.ds-tag-band{display:flex;align-items:center;gap:var(--s-2);min-height:44px;padding:0 var(--s-4);background:var(--danger);color:var(--card)}.ds-grommet{flex:none;width:16px;height:16px;margin-right:var(--s-2);border:3px solid color-mix(in srgb,var(--card) 70%,var(--steel-3));border-radius:50%;background:var(--steel)}.ds-signal{font:700 1.375rem/1 var(--cond);letter-spacing:.01em}.ds-rule{margin-left:var(--s-2);padding-left:var(--s-3);border-left:1px solid color-mix(in srgb,currentColor 45%,transparent);font:600 1.0625rem/1.2 var(--cond)}.ds-no{margin-left:auto;font:700 1rem/1 var(--cond)}.ds-tag-body{display:grid;gap:var(--s-3);padding:var(--s-4) var(--s-4) var(--s-4) calc(var(--s-4) + 24px)}.ds-tag-body h3{margin:0;font-size:1.0625rem;font-weight:600;line-height:1.4}.ds-tag-body code{font-family:var(--code);font-size:.875em}.ds-detail{margin:0;color:var(--ink-2)}.ds-fix{display:grid;gap:var(--s-1);padding-top:var(--s-3);border-top:1px dashed var(--steel-3)}.ds-fix span{color:var(--ink-2);font:600 .8125rem/1.4 var(--cond)}.ds-fix p{margin:0}"
+    },
+    {
+      "name": "Verdict Band",
+      "kind": "custom",
+      "refersTo": "verdict-band-hold",
+      "description": "Full-width verdict in its signal colour with one padlock per hold on a hasp.",
+      "html": "<section class=\"ds-band\"><div><div class=\"ds-word\">Hold</div><p>This plan destroys data, opens access or removes a safeguard.</p></div><div class=\"ds-hasp\"><span class=\"ds-bar\"></span><button class=\"ds-lock\"><svg viewBox=\"0 0 40 52\" width=\"38\" height=\"49\" aria-hidden=\"true\"><path d=\"M11 22V14a9 9 0 0 1 18 0v8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\"/><rect x=\"3\" y=\"21\" width=\"34\" height=\"29\" rx=\"3\" fill=\"#24282c\" stroke=\"#fff\" stroke-width=\"1.5\"/><text x=\"20\" y=\"41\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" font-size=\"16\">1</text></svg></button><button class=\"ds-lock\"><svg viewBox=\"0 0 40 52\" width=\"38\" height=\"49\" aria-hidden=\"true\"><path d=\"M11 22V14a9 9 0 0 1 18 0v8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\"/><rect x=\"3\" y=\"21\" width=\"34\" height=\"29\" rx=\"3\" fill=\"#24282c\" stroke=\"#fff\" stroke-width=\"1.5\"/><text x=\"20\" y=\"41\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" font-size=\"16\">2</text></svg></button></div></section>",
+      "css": ".ds-band{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s-6);padding:var(--s-5) var(--s-6);background:var(--danger);color:var(--card);font-family:var(--sans)}.ds-word{font:700 2.75rem/1 var(--cond);letter-spacing:-.01em}.ds-band p{margin:var(--s-1) 0 0;font-size:1.0625rem;font-weight:500}.ds-hasp{position:relative;display:flex;gap:var(--s-1);padding:var(--s-2) var(--s-2) 0}.ds-bar{position:absolute;top:17px;left:0;right:0;height:10px;border-radius:var(--r);background:var(--graphite)}.ds-lock{position:relative;z-index:1;padding:0;border:0;background:none;color:var(--card);cursor:pointer;transition:transform var(--fast) var(--ease)}.ds-lock:hover{transform:translateY(-2px)}.ds-lock:focus-visible{outline:3px solid currentColor;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lockout Board",
+    "overview": "Radius reads a Terraform plan the way a maintenance crew reads a lockout board. Each finding is a white card-stock safety tag hung on its resource, opened by a full-width signal band in the ANSI Z535 colours, and the verdict band at the top carries one numbered padlock on a hasp for every hold. The shell around the tags is graphite and steel: a dark top bar, a pale steel ground, white cards, hairline rules. Colour is spent on severity and nothing else, so a red band means the same thing wherever it appears.\n\nThe density is that of a work order, not a dashboard. The resources placard runs small type in a tight table under a graphite head, the tags stack worst first in a 7 to 5 column split beside it, and every tag keeps the same field positions (band, title with address, detail, evidence table, \"Do this\" fix) so two tags compare at a glance. Colour is flat throughout: no gradients, no grain, no glow. Depth is a single pixel of hang under each tag.\n\nType is Barlow, an industrial grotesque. Barlow Semi Condensed sets every band, heading, table head, tab, count and label; regular Barlow carries prose; a system monospace appears only for HCL, resource addresses and attribute values.",
+    "keyCharacteristics": [
+      "Graphite, steel and card stock for structure; four signal colours for severity only.",
+      "Safety tags with a punched grommet, an alert triangle, a signal word, the rule name and a T-number, in fixed positions.",
+      "Square tags; 2px corners on everything else.",
+      "Hairline steel rules instead of boxes and shadows.",
+      "Severities and actions always carry a word or a symbol beside the colour."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Only Rule",
+        "body": "Danger, warning, notice and safe colours appear only where they carry a severity, a verdict, a destructive or creating action, an error, or focus. Structure, chrome and emphasis use graphite.",
+        "section": "colors"
+      },
+      {
+        "name": "The Black On Orange Rule",
+        "body": "Warning Orange always carries Ink type and an Ink padlock, never white; red, blue and green carry white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Widths Rule",
+        "body": "Condensed for anything that labels, counts or signals; regular for anything a reviewer reads as a sentence. Monospace only for what Terraform itself would print.",
+        "section": "typography"
+      },
+      {
+        "name": "The Breakable Address Rule",
+        "body": "Addresses and attribute paths wrap only after their own separators (`.`, `_`, `[`, `/`, `:`), never mid-word.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Pixel Hang Rule",
+        "body": "No shadows anywhere except the tag's 1px hang. Panels, the placard, buttons and the verdict band stay flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Die Cut Rule",
+        "body": "Tags have square corners and a grommet; nothing else gets the grommet, and no tag gets rounded.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** open every finding with a full-width signal band carrying the grommet, the signal word, the rule name and a T-number, and keep the body fields in the same order on every tag.",
+      "**Do** put a word or Terraform's own symbol beside every severity and action colour.",
+      "**Do** use Barlow Semi Condensed for bands, headings, table heads, tabs and counts, and regular Barlow for sentences.",
+      "**Do** keep tags square and give everything operable a 2px corner.",
+      "**Do** separate with hairlines (Steel 2 inside, Steel 3 outside) rather than boxes or shadows.",
+      "**Do** set type on Warning Orange in Ink."
+    ],
+    "donts": [
+      "**Don't** use danger, warning, notice or safe colours for decoration, branding accents or emphasis that is not a severity, verdict, action, error or focus.",
+      "**Don't** add shadows beyond the tag's 1px hang, or gradients, glows or texture anywhere.",
+      "**Don't** round a tag or put a grommet on anything that is not a tag or the tag shaped drop band.",
+      "**Don't** set prose in the condensed face, or anything other than Terraform output in monospace.",
+      "**Don't** show a severity or action by colour alone."
+    ]
+  }
+}
